@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DeepDim/DeepDim.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DeepDim.Tests/DeepDim.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <!-- Off: WPF + WinForms implicit usings collide (Application, Point, etc.) -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- Only for NotifyIcon; WPF has no tray icon of its own -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>DeepDim</AssemblyName>
+    <RootNamespace>DeepDim</RootNamespace>
+    <Version>0.1.0</Version>
+    <!-- WinForms analyzer wants its own DPI API; this is a WPF app, the manifest is correct -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DeepDim.Tests" />
+  </ItemGroup>
+
+</Project>
