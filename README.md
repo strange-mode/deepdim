@@ -13,11 +13,24 @@ Every monitor always gets the same level. The overlay is on a geometric curve, s
 
 ## Requirements
 
-- Windows 10 or 11
-- [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (or the SDK, to build it)
+- Windows 10 or 11, 64-bit
 - Monitors with **DDC/CI** turned on (usually a setting in the monitor's own menu). Monitors without it still work, but they only get the overlay.
 
-## Build and run
+The installer includes .NET, so you don't need to install it separately.
+
+## Install
+
+Run `DeepDim-Setup-<version>.exe`. By default it installs just for you, with no admin prompt. It adds:
+
+- a Start menu shortcut
+- an optional **Start DeepDim when Windows starts** box, which is the same setting as the tray menu's "Start with Windows"
+- an uninstaller under **Settings → Apps**
+
+To upgrade, run a newer installer over the top. It closes DeepDim first. Uninstalling leaves your settings in `%APPDATA%\DeepDim`, so a reinstall picks up where you left off.
+
+## Build from source
+
+Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```powershell
 git clone https://github.com/strange-mode/deepdim.git
@@ -27,6 +40,17 @@ dotnet build -c Release
 ```
 
 Run the tests with `dotnet test`.
+
+### Building the installer
+
+You also need [Inno Setup 6](https://jrsoftware.org/isinfo.php):
+
+```powershell
+winget install JRSoftware.InnoSetup
+.\build-installer.ps1
+```
+
+The script runs the tests, publishes a self-contained `DeepDim.exe`, and writes `artifacts\DeepDim-Setup-<version>.exe`. The version comes from `<Version>` in `src/DeepDim/DeepDim.csproj`.
 
 ## Using it
 

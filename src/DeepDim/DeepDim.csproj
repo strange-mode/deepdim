@@ -13,6 +13,9 @@
     <AssemblyName>DeepDim</AssemblyName>
     <RootNamespace>DeepDim</RootNamespace>
     <Version>0.1.0</Version>
+    <ApplicationIcon>..\..\assets\DeepDim.ico</ApplicationIcon>
+    <Product>DeepDim</Product>
+    <Company>strange-mode</Company>
     <!-- WinForms analyzer wants its own DPI API; this is a WPF app, the manifest is correct -->
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
   </PropertyGroup>
