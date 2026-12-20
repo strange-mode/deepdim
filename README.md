@@ -94,3 +94,7 @@ This lists each display and whether it answers over DDC/CI, along with its curre
 - `Display/DisplaySet.cs` and `Display/BacklightWorker.cs` handle the backlight: they find each monitor and send brightness commands (VCP code 0x10) through `dxva2.dll` on a background thread, where the newest value always replaces any waiting one.
 - `Display/OverlayWindow.cs` is the overlay: one raw Win32 black window per monitor, positioned in physical pixels. It ignores clicks, never takes focus and stays out of Alt+Tab.
 - `App.xaml.cs` ties it together: tray icon, shortcuts, rebuilding when monitors change, and re-sending the level after sleep or unlock.
+
+## License
+
+[MIT](LICENSE)
